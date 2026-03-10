@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modernismo y Generación del 98</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        h1, h2, h3, .font-serif {
+            font-family: 'Merriweather', serif;
+        }
+
+        /* Utilidades para la tarjeta interactiva (Flashcards) */
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 320px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 1rem;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .flip-card-front {
+            background-color: #f8fafc;
+            border: 2px solid #e2e8f0;
+            color: #1e293b;
+        }
+
+        .flip-card-back {
+            background-color: #1e3a8a;
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .author-img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            background-color: #cbd5e1;
+        }
+
+        /* Animación suave para transiciones de pantalla */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col text-slate-800">
+
+    <!-- Navegación superior -->
+    <nav class="bg-blue-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="font-serif font-bold text-xl flex items-center gap-2">
+                <i class="fas fa-book-open text-orange-400"></i>
+                Literatura Interactiva
+            </div>
+            <div class="hidden md:flex gap-4 text-sm font-medium" id="nav-indicators">
+                <span class="nav-dot text-orange-400 transition-colors" data-target="home">1. Inicio</span>
+                <span class="nav-dot text-blue-300 transition-colors" data-target="review">2. Repaso</span>
+                <span class="nav-dot text-blue-300 transition-colors" data-target="interactive">3. Interactivo</span>
+                <span class="nav-dot text-blue-300 transition-colors" data-target="quiz">4. Quiz</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenedor Principal -->
+    <main class="flex-grow flex flex-col items-center justify-center p-4 max-w-6xl mx-auto w-full">
+
+        <!-- ================= PANTALLA INICIAL ================= -->
+        <section id="home" class="screen-section fade-in w-full max-w-4xl text-center bg-white rounded-2xl shadow-xl p-8 md:p-16 border-t-4 border-orange-500">
+            <div class="inline-block p-4 rounded-full bg-blue-100 text-blue-700 mb-6">
+                <i class="fas fa-feather-alt text-5xl"></i>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold text-blue-900 mb-6 leading-tight">
+                Modernismo y <br><span class="text-orange-500">Generación del 98</span>
+            </h1>
+            <p class="text-lg text-slate-600 mb-8 max-w-2xl mx-auto leading-relaxed">
+                A finales del siglo XIX, España y el mundo viven una gran crisis. Descubre cómo los escritores de esta época buscaron escapar hacia la belleza extrema (Modernismo) o decidieron enfrentarse a los problemas de España (Generación del 98).
+            </p>
+            <button onclick="goToScreen('review')" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-full text-lg transition-transform transform hover:scale-105 shadow-md flex items-center gap-2 mx-auto">
+                Comenzar Aventura <i class="fas fa-arrow-right"></i>
+            </button>
+        </section>
+
+
+        <!-- ================= SECCIÓN DE REPASO ================= -->
+        <section id="review" class="screen-section hidden fade-in w-full max-w-5xl">
+            <div class="bg-white rounded-2xl shadow-xl p-6 md:p-10 mb-6 border-t-4 border-blue-600">
+                <h2 class="text-3xl font-bold text-blue-900 border-b-2 border-blue-100 pb-4 mb-6"><i class="fas fa-glasses mr-2 text-orange-500"></i> Zona de Repaso</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Columna Modernismo -->
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <i class="fas fa-gem text-blue-500"></i> El Modernismo
+                        </h3>
+                        <p class="text-slate-600 mb-4 text-sm">Busca la belleza absoluta. ¡El arte por el arte!</p>
+                        <ul class="space-y-3">
+                            <li class="bg-blue-50 p-3 rounded-lg border border-blue-100">
+                                <strong class="text-blue-800">Evasión:</strong> Huyen a lugares exóticos.
+                            </li>
+                            <li class="bg-blue-50 p-3 rounded-lg border border-blue-100">
+                                <strong class="text-blue-800">Símbolos:</strong> El <em>cisne</em> y el color <em>azul</em>.
+                            </li>
+                            <li class="bg-blue-50 p-3 rounded-lg border border-blue-100">
+                                <strong class="text-blue-800">Líder:</strong> <strong>Rubén Darío</strong>.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Columna Generación del 98 -->
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <i class="fas fa-map-marked-alt text-orange-500"></i> La Generación del 98
+                        </h3>
+                        <p class="text-slate-600 mb-4 text-sm">Preocupados por la crisis de España de 1898.</p>
+                        
+                        <div class="bg-orange-50 p-4 rounded-xl border border-orange-100 mb-4">
+                            <h4 class="font-bold text-orange-900 mb-2">Claves:</h4>
+                            <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1">
+                                <li><strong>España:</strong> Analizan por qué el país va mal.</li>
+                                <li><strong>Castilla:</strong> Aman sus paisajes secos.</li>
+                                <li><strong>Lenguaje:</strong> Sencillo y claro.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center">
+                <button onclick="goToScreen('home')" class="text-slate-500 hover:text-blue-600 font-medium py-2 px-4 transition-colors">
+                    <i class="fas fa-arrow-left"></i> Volver
+                </button>
+                <button onclick="goToScreen('interactive')" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-full transition-transform transform hover:scale-105 shadow-md flex items-center gap-2">
+                    Ver los autores <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ================= PARTE INTERACTIVA ================= -->
+        <section id="interactive" class="screen-section hidden fade-in w-full max-w-5xl">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-blue-900 mb-3">Conoce a los Protagonistas</h2>
+                <p class="text-slate-600">Haz clic en cada tarjeta para ver quién se esconde detrás de la descripción.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Tarjeta 1: Rubén Darío -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-crown text-4xl text-blue-500 mb-4"></i>
+                            <h3 class="text-xl font-bold mb-2">El Rey del Modernismo</h3>
+                            <p class="text-sm text-center text-slate-500 px-2">Escribió "Azul..." y llenó el mundo de princesas y pavos reales.</p>
+                            <span class="mt-4 text-xs font-bold text-orange-500 uppercase">Toca para descubrir</span>
+                        </div>
+                        <div class="flip-card-back" style="background-color: #1e40af;">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Ruben_Dario_en_1915.jpg/320px-Ruben_Dario_en_1915.jpg" alt="Retrato de Rubén Darío" class="author-img" onerror="this.src='https://via.placeholder.com/120?text=Rubén+Darío'">
+                            <h3 class="text-xl font-serif font-bold mb-1">Rubén Darío</h3>
+                            <p class="text-xs text-center opacity-90 px-4">Padre del Modernismo. Nicaragüense que cambió nuestra forma de escribir poesía.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Machado -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-tree text-4xl text-orange-500 mb-4"></i>
+                            <h3 class="text-xl font-bold mb-2">El Poeta de Castilla</h3>
+                            <p class="text-sm text-center text-slate-500 px-2">Sus versos hablan de caminos, de su amada Leonor y de las tierras sorianas.</p>
+                            <span class="mt-4 text-xs font-bold text-orange-500 uppercase">Toca para descubrir</span>
+                        </div>
+                        <div class="flip-card-back" style="background-color: #c2410c;">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Antonio_Machado_1910.jpg/320px-Antonio_Machado_1910.jpg" alt="Retrato de Antonio Machado" class="author-img" onerror="this.src='https://via.placeholder.com/120?text=Machado'">
+                            <h3 class="text-xl font-serif font-bold mb-1">Antonio Machado</h3>
+                            <p class="text-xs text-center opacity-90 px-4">Autor de "Campos de Castilla". Un hombre bueno que amó el paisaje español.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: Unamuno -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-question-circle text-4xl text-blue-700 mb-4"></i>
+                            <h3 class="text-xl font-bold mb-2">El Gran Pensador</h3>
+                            <p class="text-sm text-center text-slate-500 px-2">Le preocupaba España y el sentido de la vida. Inventó la "nivola".</p>
+                            <span class="mt-4 text-xs font-bold text-orange-500 uppercase">Toca para descubrir</span>
+                        </div>
+                        <div class="flip-card-back" style="background-color: #0f172a;">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Miguel_de_Unamuno_by_Pascual_Peir%C3%B3_1925.jpg/320px-Miguel_de_Unamuno_by_Pascual_Peir%C3%B3_1925.jpg" alt="Retrato de Miguel de Unamuno" class="author-img" onerror="this.src='https://via.placeholder.com/120?text=Unamuno'">
+                            <h3 class="text-xl font-serif font-bold mb-1">Miguel de Unamuno</h3>
+                            <p class="text-xs text-center opacity-90 px-4">Rector de la Universidad de Salamanca y líder espiritual del 98.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4: Baroja -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-book-dead text-4xl text-orange-600 mb-4"></i>
+                            <h3 class="text-xl font-bold mb-2">El Gran Novelista</h3>
+                            <p class="text-sm text-center text-slate-500 px-2">Escribía sobre gente solitaria y rebelde. Muy crítico con el mundo.</p>
+                            <span class="mt-4 text-xs font-bold text-orange-500 uppercase">Toca para descubrir</span>
+                        </div>
+                        <div class="flip-card-back" style="background-color: #9a3412;">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/P%C3%ADo_Baroja_por_Camp%C3%BAa.jpg/320px-P%C3%ADo_Baroja_por_Camp%C3%BAa.jpg" alt="Retrato de Pío Baroja" class="author-img" onerror="this.src='https://via.placeholder.com/120?text=Pío+Baroja'">
+                            <h3 class="text-xl font-serif font-bold mb-1">Pío Baroja</h3>
+                            <p class="text-xs text-center opacity-90 px-4">Autor de "El árbol de la ciencia". Decía que el mundo era una lucha constante.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 5: Valle-Inclán -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-mask text-4xl text-blue-400 mb-4"></i>
+                            <h3 class="text-xl font-bold mb-2">El Genio Excéntrico</h3>
+                            <p class="text-sm text-center text-slate-500 px-2">Famoso por sus largas barbas y su teatro que deforma la realidad.</p>
+                            <span class="mt-4 text-xs font-bold text-orange-500 uppercase">Toca para descubrir</span>
+                        </div>
+                        <div class="flip-card-back" style="background-color: #0369a1;">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Ram%C3%B3n_del_Valle-Incl%C3%A1n%2C_by_Moya_Regidor.jpg/320px-Ram%C3%B3n_del_Valle-Incl%C3%A1n%2C_by_Moya_Regidor.jpg" alt="Retrato de Valle-Inclán" class="author-img" onerror="this.src='https://via.placeholder.com/120?text=Valle-Inclán'">
+                            <h3 class="text-xl font-serif font-bold mb-1">Valle-Inclán</h3>
+                            <p class="text-xs text-center opacity-90 px-4">Padre del "Esperpento". Sus obras muestran a España como una deformación grotesca.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 6: Azorín -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-hourglass-half text-4xl text-orange-400 mb-4"></i>
+                            <h3 class="text-xl font-bold mb-2">El Maestro del Tiempo</h3>
+                            <p class="text-sm text-center text-slate-500 px-2">Puso nombre al grupo y escribía con frases muy breves y sencillas.</p>
+                            <span class="mt-4 text-xs font-bold text-orange-500 uppercase">Toca para descubrir</span>
+                        </div>
+                        <div class="flip-card-back" style="background-color: #ea580c;">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Jos%C3%A9_Mart%C3%ADnez_Ruiz_Azor%C3%ADn_01.jpg/320px-Jos%C3%A9_Mart%C3%ADnez_Ruiz_Azor%C3%ADn_01.jpg" alt="Retrato de Azorín" class="author-img" onerror="this.src='https://via.placeholder.com/120?text=Azorín'">
+                            <h3 class="text-xl font-serif font-bold mb-1">Azorín</h3>
+                            <p class="text-xs text-center opacity-90 px-4">José Martínez Ruiz. Capturó la belleza de los pueblos pequeños de España.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-blue-100">
+                <button onclick="goToScreen('review')" class="text-slate-500 hover:text-blue-600 font-medium py-2 px-4 transition-colors">
+                    <i class="fas fa-arrow-left"></i> Repaso
+                </button>
+                <button onclick="startQuiz()" class="bg-blue-700 hover:bg-blue-800 text-white font-bold py-3 px-8 rounded-full transition-transform transform hover:scale-105 shadow-md flex items-center gap-2">
+                    ¡Hacer el Quiz Final! <i class="fas fa-check-circle text-orange-400"></i>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ================= QUIZ FINAL ================= -->
+        <section id="quiz" class="screen-section hidden fade-in w-full max-w-2xl">
+            <div id="quiz-container" class="bg-white rounded-2xl shadow-xl p-6 md:p-10 border-t-4 border-orange-500">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-blue-900">Quiz Final</h2>
+                    <span id="quiz-progress" class="text-sm font-bold bg-orange-100 text-orange-800 py-1 px-3 rounded-full">Pregunta 1/5</span>
+                </div>
+                
+                <div class="w-full bg-slate-200 rounded-full h-2.5 mb-8">
+                    <div id="progress-bar" class="bg-orange-500 h-2.5 rounded-full transition-all duration-300" style="width: 20%"></div>
+                </div>
+
+                <div id="question-text" class="text-xl font-medium text-slate-800 mb-6 font-serif">
+                    ¿Pregunta?
+                </div>
+
+                <div id="options-container" class="space-y-3 mb-8"></div>
+
+                <div id="feedback-container" class="hidden rounded-lg p-4 mb-6 font-medium text-center"></div>
+
+                <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-blue-900 hover:bg-blue-950 text-white font-bold py-3 px-4 rounded-xl transition-colors">
+                    Siguiente Pregunta <i class="fas fa-arrow-right ml-2 text-orange-400"></i>
+                </button>
+            </div>
+
+            <div id="results-container" class="hidden bg-white rounded-2xl shadow-xl p-8 text-center border-t-4 border-blue-600">
+                <div id="score-icon" class="text-6xl mb-4 text-orange-500"><i class="fas fa-trophy"></i></div>
+                <h2 class="text-3xl font-bold text-blue-900 mb-2">¡Completado!</h2>
+                <p class="text-lg text-slate-600 mb-6">Has acertado <span id="final-score" class="font-bold text-orange-600 text-2xl">0</span> de 5.</p>
+                <div id="score-message" class="bg-blue-50 p-4 rounded-lg text-blue-900 font-medium mb-8 border border-blue-100"></div>
+                <button onclick="goToScreen('home')" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-full transition-transform transform hover:scale-105 shadow-md">
+                    Volver al Inicio
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-6 text-slate-500 text-sm mt-auto">
+        <p>App Educativa - Literatura Interactiva para 1º ESO</p>
+    </footer>
+
+    <script>
+        const screens = ['home', 'review', 'interactive', 'quiz'];
+        
+        function goToScreen(screenId) {
+            screens.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-dot').forEach(dot => {
+                dot.classList.remove('text-orange-400', 'font-bold');
+                dot.classList.add('text-blue-300');
+                if (dot.getAttribute('data-target') === screenId) {
+                    dot.classList.remove('text-blue-300');
+                    dot.classList.add('text-orange-400', 'font-bold');
+                }
+            });
+
+            if(screenId !== 'quiz') resetQuizData();
+        }
+
+        const questions = [
+            {
+                question: "¿En qué año ocurrió el desastre de las colonias que da nombre al grupo?",
+                options: ["1898", "1998", "1808"],
+                correctAnswer: 0
+            },
+            {
+                question: "¿Cuál de estos autores es el rey del Modernismo?",
+                options: ["Antonio Machado", "Miguel de Unamuno", "Rubén Darío"],
+                correctAnswer: 2
+            },
+            {
+                question: "¿Qué ave representa la belleza para los modernistas?",
+                options: ["El cisne", "El búho", "El águila"],
+                correctAnswer: 0
+            },
+            {
+                question: "¿Qué región española inspiraba más a la Generación del 98?",
+                options: ["Andalucía", "Castilla", "Cataluña"],
+                correctAnswer: 1
+            },
+            {
+                question: "¿Cómo llamaba Valle-Inclán a su teatro de espejos deformados?",
+                options: ["Comedia", "Drama Realista", "Esperpento"],
+                correctAnswer: 2
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answered = false;
+
+        function startQuiz() {
+            goToScreen('quiz');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('results-container').classList.add('hidden');
+            resetQuizData();
+            loadQuestion();
+        }
+
+        function resetQuizData() {
+            currentQuestionIndex = 0;
+            score = 0;
+            answered = false;
+        }
+
+        function loadQuestion() {
+            answered = false;
+            const q = questions[currentQuestionIndex];
+            document.getElementById('quiz-progress').innerText = `Pregunta ${currentQuestionIndex + 1}/${questions.length}`;
+            document.getElementById('progress-bar').style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
+            document.getElementById('question-text').innerText = q.question;
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            document.getElementById('feedback-container').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-orange-400 bg-white transition-all font-medium';
+                btn.innerText = opt;
+                btn.onclick = () => selectAnswer(idx, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(idx, btn) {
+            if (answered) return;
+            answered = true;
+            const q = questions[currentQuestionIndex];
+            const isCorrect = idx === q.correctAnswer;
+            const btns = document.getElementById('options-container').querySelectorAll('button');
+
+            btns.forEach((b, i) => {
+                b.disabled = true;
+                if (i === q.correctAnswer) b.classList.add('border-green-500', 'bg-green-50');
+                else if (i === idx) b.classList.add('border-red-500', 'bg-red-50');
+            });
+
+            const fb = document.getElementById('feedback-container');
+            fb.classList.remove('hidden');
+            if (isCorrect) {
+                score++;
+                fb.className = 'rounded-lg p-4 mb-6 font-medium text-center bg-green-100 text-green-800';
+                fb.innerText = '¡Muy bien!';
+            } else {
+                fb.className = 'rounded-lg p-4 mb-6 font-medium text-center bg-red-100 text-red-800';
+                fb.innerText = 'Casi... pero no.';
+            }
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) loadQuestion();
+            else showResults();
+        }
+
+        function showResults() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('results-container').classList.remove('hidden');
+            document.getElementById('final-score').innerText = score;
+            const msg = document.getElementById('score-message');
+            if (score >= 4) msg.innerText = "¡Eres un experto literario!";
+            else if (score >= 2) msg.innerText = "Buen intento, pero puedes repasar más.";
+            else msg.innerText = "Te vendría bien volver a leer sobre los autores.";
+        }
+
+        goToScreen('home');
+    </script>
+</body>
+</html>
